@@ -1,3 +1,9 @@
+12/11/2026
+
+fix Flashlight intensity control
+Game Bar 5s with screen off, FPS without glare, 60s notifications,
+Port expressive XiaomiParts from garnet by Akires
+
 25/10/2026
 
 - Ok google support-
