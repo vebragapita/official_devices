@@ -1,3 +1,51 @@
+10/12/2026
+
+Power, Performance & Kernel
+
+• Power HAL (libperfmgr-ext-xiaomi): Fixed libperfmgr.vendor library installation in /vendor and dropped non-existent KGSL nodes, stabilizing android.hardware.power-service.lineage-libperfmgr and Double Tap to Wake.
+• Memory & UI Smoothness: Fine-tuned ADM audio buffer, kswapd watermark, and UI transitions for improved 120Hz responsiveness.
+
+Connectivity & Battery Optimization
+
+• Wi-Fi Power Save (WCNSS_qcom_cfg.ini):
+Enabled Idle Mode Power Save (IMPS), Beacon Mode Power Save (BMPS), active mode offload, multicast address filtering, and modulated DTIM (3) to minimize standby wakeups.
+
+• Global GNSS / GPS Tuning (gps.conf):
+Switched NTP servers to global GeoDNS pools (pool.ntp.org) for faster worldwide TTFF and enabled XTRA_THROTTLE to prevent excessive background data/battery drain.
+
+• Modem RIL & Scan Intervals (vendor.prop):
+Enabled apm_sim_not_pwdn, disabled aggressive background radio scans (enableadvancedscan=0), and set disconnected Wi-Fi scan interval to 180s.
+
+XiaomiParts & Device Features
+
+• Full XiaomiParts Port (garnet -> redwood):
+Integrated the updated XiaomiParts UI and features, including GameBar, GPU/CPU management, saturation controls, thermal profiles, and touch settings.
+
+• Flashlight Control (Torch):
+Implemented torch light control and removed the intensity slider UI incompatible with SELinux neverallow rules.
+
+System, VINTF & Overlays
+
+• VINTF & Overrides Fixes:
+Fixed MiSys VINTF declarations and cleaned up product overrides for Android 16/17 compatibility.
+
+• RRO Overlays (Framework & SystemUI):
+Fixed rounded_corner_content_padding placement, enabled native AOD wallpaper support (Doze Wallpaper), and tuned notification shade blur radius (10dp) for smoother 120Hz rendering.
+
+Credits & Acknowledgments
+
+• Tashfin Shakeer Rhythm (@tashfinshakeer):
+Original author of the overlay layout fix (rounded_corner_content_padding) and sm7325 / redwood common tree contributions.
+
+• KamiKaonashi (@KamiKaonashi):
+Original author of the enhanced XiaomiParts implementation (featuring GameBar, Battery Status, ChargePowerControl, and Thermal Profiles) originally built for garnet and adapted for modern Qualcomm Xiaomi devices.
+
+• redwood Community & LineageOS / crDroid Maintainers:
+Base sm7325-common / redwood device tree, libperfmgr-ext-xiaomi, and SELinux policies.
+
+• vebragapita:
+Porting, Power HAL fixes (libperfmgr.vendor), connectivity/battery optimizations, memory/KGSL tuning.
+
 12/11/2026
 
 fix Flashlight intensity control
